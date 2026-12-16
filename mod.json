@@ -1,0 +1,28 @@
+{
+    "geode": "6.1.0",
+    "gd": {
+        "win": "2.209",
+        "android": "*",
+        "mac": "2.209",
+        "ios": "*"
+    },
+    "id": "custom.greeting-mod",
+    "name": "Custom Greeting",
+    "version": "v1.0.0",
+    "developer": "GD Modder",
+    "description": "Adds a custom button to the main menu that displays your own popup message.",
+    "settings": {
+        "popup-title": {
+            "type": "string",
+            "name": "Popup Title",
+            "description": "Title shown at the top of the popup.",
+            "default": "Hello, Geometry Dash!"
+        },
+        "popup-message": {
+            "type": "string",
+            "name": "Popup Message",
+            "description": "Text displayed inside the popup.",
+            "default": "Welcome! This mod was built with Geode SDK."
+        }
+    }
+}
