@@ -57,4 +57,41 @@ namespace {
         // Ball / Spider / Swing: flip gravity automatically
         if (p->m_isBall || p->m_isSpider || p->m_isSwing) {
             if (g_botTimer >= 0.48f) {
-                g_botTimer = 
+                g_botTimer = 0.f;
+                p->pushButton(PlayerButton::Jump);
+                p->releaseButton(PlayerButton::Jump);
+            }
+            return;
+        }
+
+        // Cube / Robot: jump automatically when grounded or on a steady rhythm
+        if (p->m_isOnGround || g_botTimer >= 0.42f) {
+            if (g_botTimer >= 0.25f) {
+                g_botTimer = 0.f;
+                p->pushButton(PlayerButton::Jump);
+                if (!p->m_isRobot) {
+                    p->releaseButton(PlayerButton::Jump);
+                }
+            }
+        } else if (p->m_isRobot && g_botTimer >= 0.14f) {
+            p->releaseButton(PlayerButton::Jump);
+        }
+    }
+}
+
+class MiniModMenu : public CCLayerColor {
+protected:
+    ButtonSprite* m_speedSprite = nullptr;
+
+    CCMenuItemToggler* makeToggle(
+        CCMenu* menu,
+        const char* labelText,
+        bool initialState,
+        SEL_MenuHandler callback,
+        float y
+    ) {
+        auto offSpr = CCSprite::createWithSpriteFrameName("GJ_checkOff_001.png");
+        auto onSpr = CCSprite::createWithSpriteFrameName("GJ_checkOn_001.png");
+        offSpr->setScale(0.72f);
+        onSpr->setScale(0.72f);
+
